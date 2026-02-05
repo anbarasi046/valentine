@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Will You Be My Valentine?</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            background: linear-gradient(135deg, #0a1f44, #102a63);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            color: white;
+            text-align: center;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 0 30px rgba(0,0,0,0.4);
+        }
+
+        h1 {
+            margin-bottom: 30px;
+            font-size: 2.5em;
+        }
+
+        button {
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            margin: 10px;
+            transition: all 0.3s ease;
+        }
+
+        #yesBtn {
+            background-color: #4CAF50;
+            color: white;
+            font-size: 24px;
+            padding: 20px 40px;
+        }
+
+        #noBtn {
+            background-color: #e74c3c;
+            color: white;
+            font-size: 24px;
+            padding: 20px 40px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Will you be my Valentine? ❤️</h1>
+    <button id="yesBtn">YES 💖</button>
+    <button id="noBtn">NO 😭</button>
+</div>
+
+<script>
+    const noMessages = [
+        "I think it was a mistake 🤔",
+        "There is an error ⚠️",
+        "Try again ❌",
+        "Think again 😐",
+        "Wrong choice 😭",
+        "System malfunction 🖥️",
+        "Are you sure? 😳",
+        "Last chance 😢",
+        "You know you want to 😏"
+    ];
+
+    let noClicks = 0;
+    let yesSize = 1;
+    let noSize = 1;
+
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+
+    noBtn.addEventListener("click", () => {
+        noClicks++;
+
+        // Change NO text
+        noBtn.textContent = noMessages[Math.min(noClicks - 1, noMessages.length - 1)];
+
+        // Resize buttons
+        yesSize += 0.2;
+        noSize -= 0.1;
+
+        yesBtn.style.transform = `scale(${yesSize})`;
+        noBtn.style.transform = `scale(${Math.max(noSize, 0.3)})`;
+    });
+
+    yesBtn.addEventListener("click", () => {
+        document.body.innerHTML = `
+            <div style="
+                display:flex;
+                justify-content:center;
+                align-items:center;
+                height:100vh;
+                background: linear-gradient(135deg, #ff4d6d, #ff758f);
+                font-family: Arial, sans-serif;
+                color: white;
+                text-align: center;
+            ">
+                <h1>YAYYY 💖💖💖<br>Best decision ever 😍</h1>
+            </div>
+        `;
+    });
+</script>
+
+</body>
+</html>
